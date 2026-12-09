@@ -1,67 +1,110 @@
-# MINESWEEPER
-This project is a basic minesweeper clone with custom UI. Also my first C# project. 
+# 💣 Minesweeper
 
-----------------
-## 💣Features🚩
+A classic Minesweeper clone with a custom UI, built with C# and Windows Forms.
+This was my first C# project.
 
-Customizable field size and mine number with some limits.
+---
 
-Simple minesweeper mechanichs, use the flags to mark mines and try to win!
+## ✨ Features
 
-Custom UI gives a lot of information about the game like time, click count and remaining flag number.
+- **Custom fields:** choose a field size from 10×10 to 30×30 and set your own number of mines
+- **Live game info:** the game panel shows a timer, a move counter and the number of flags you have left
+- **Flags:** right-click to mark the tiles you think hide a mine
+- **Quick restart:** start a new round with one click after a win or a loss
+- **Scoreboard:** your score is saved under your name, and the top 10 players are listed
 
-If you lost, don't be upset. Restart quickly with one click!
+---
 
-You will get a score based on correct placed flags if you won and it will be displayed on the scoreboard.
+## ⬇️ Download & Play
 
-<br>
+1. Go to the [**Releases**](https://github.com/EmirDuha/Minesweeper/releases) page.
+2. Download `Minesweeper.exe` from the latest release.
+3. Put it in its own folder and run it. The scoreboard is saved as `scores.txt` in that folder.
 
-## 🔧Technologies Used🔨
+> Windows only. If Windows SmartScreen shows a warning, click **More info → Run anyway**. It appears because the app isn't signed.
 
-This project is fully coded in C# language.
+---
 
-Windows Forms because suitable for minesweeper structure.
+## 🎮 How to Play
 
-Used Visual Studio as IDE for its easy to understand UI.
+**Setting up a game**
 
-<br>
+Fill in each box and press **Enter** to confirm it. A green check means the value is valid.
 
-## 🎮Game Controls
+| Field | Rule |
+|---|---|
+| Name | Any name; it is used on the scoreboard |
+| Field size | Between **10** and **30** |
+| Mine number | At least **10** and fewer than size × size. Enter the field size first. |
 
-Enter your name for keeping the score.
+Then press **Start**.
 
-Enter the field size and mine number to create your field.
+**Controls**
 
-Left click for opening tiles, right click for placing and removing flags.
+| Action | Input |
+|---|---|
+| Open a tile | Left click |
+| Place / remove a flag | Right click |
 
-If you click a bomb, you lose and get no score but if you can beat the game, your score will be calculated based on the accurate flags you placed.
+**Winning and scoring**
 
-You can see your score with your name in the scoreboard too!
+- Open every tile that doesn't hide a mine to win. Clicking a mine ends the game with no score.
+- Score = **correctly placed flags × 1000 ÷ seconds played**. More correct flags and a faster finish give a higher score.
+- Only your best score is kept on the scoreboard.
 
-<br>
+---
 
-## 📂Installation
+## 🛠️ Build from Source
 
-**Prerequisites**
+**Requirements**
 
 - Windows
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (or Visual Studio 2022 with the ".NET desktop development" workload)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), or Visual Studio 2022 with the **.NET desktop development** workload
 
-**Steps to Set Up**
+**Visual Studio**
 
-Clone the repository:
+1. Clone the repository:
+   ```
+   git clone https://github.com/EmirDuha/Minesweeper.git
+   ```
+2. Open `MINESWEEPER GAME.sln`. Open the `.sln` file itself, not the folder.
+3. Press **F5**.
+
+**Command line**
 
 ```
 git clone https://github.com/EmirDuha/Minesweeper.git
-```
-
-Open `MINESWEEPER GAME.sln` in Visual Studio and press **F5**,
-
-or run it from the command line:
-
-```
 cd Minesweeper
 dotnet run --project Minesweeper
 ```
 
-Run the game!
+**Making a standalone .exe**
+
+```
+dotnet publish Minesweeper -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
+
+The output is written to `Minesweeper/bin/Release/net8.0-windows/win-x64/publish/Minesweeper.exe` and runs without .NET installed.
+
+---
+
+## 📁 Project Structure
+
+```
+Minesweeper/
+├── Program.cs        # Entry point
+├── Form1.cs          # Main menu (name, field size, mine number)
+├── Form2.cs          # Game window (grid, timer, counters)
+├── Form3.cs          # Scoreboard
+├── Game.cs           # Game logic: grid, mines, win check, scoring, scoreboard file
+├── Properties/       # Embedded resources (flag & mine images)
+└── Resources/        # Image assets
+```
+
+---
+
+## 🔧 Built With
+
+- **C#** / **.NET 8**
+- **Windows Forms**
+- **Visual Studio 2022**
