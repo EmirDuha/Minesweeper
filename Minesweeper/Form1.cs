@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace FORMSDENEME2
+namespace Minesweeper
 {
 
     public partial class MainMenu : Form

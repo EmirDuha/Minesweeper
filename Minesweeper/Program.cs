@@ -1,5 +1,5 @@
-using FORMSDENEME2.Properties;
-namespace FORMSDENEME2
+using Minesweeper.Properties;
+namespace Minesweeper
 {
     internal static class Program
     {

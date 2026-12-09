@@ -1,4 +1,4 @@
-﻿namespace FORMSDENEME2
+﻿namespace Minesweeper
 {
     partial class Form2
     {

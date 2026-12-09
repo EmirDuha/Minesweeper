@@ -13,7 +13,7 @@ using System.Windows.Forms;
 using System.Xml.Linq;
 using static System.Formats.Asn1.AsnWriter;
 
-namespace FORMSDENEME2
+namespace Minesweeper
 {
     public partial class Form2 : Form
     {

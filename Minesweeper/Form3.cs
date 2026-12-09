@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Formats.Asn1.AsnWriter;
 
-namespace FORMSDENEME2
+namespace Minesweeper
 {
     public partial class Form3 : Form
     {

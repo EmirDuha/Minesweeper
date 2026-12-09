@@ -61,7 +61,7 @@ or run it from the command line:
 
 ```
 cd Minesweeper
-dotnet run --project FORMSDENEME2
+dotnet run --project Minesweeper
 ```
 
 Run the game!

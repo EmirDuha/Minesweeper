@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using static FORMSDENEME2.Game;
+using static Minesweeper.Game;
 
-namespace FORMSDENEME2
+namespace Minesweeper
 {
     public class Game
     {
