@@ -21,10 +21,17 @@ namespace FORMSDENEME2
         //DECLARING GAME CLASS 
         Game game;
 
+        //MAIN MENU REFERENCE (to go back without opening a new menu)
+        readonly Form mainMenu;
+        bool goingBack = false;
+
         //CONSTRUCTOR
-        public Form2(string fName, int fMineNum, int fGridSize)
+        public Form2(string fName, int fMineNum, int fGridSize, Form menu)
         {
             InitializeComponent();
+
+            mainMenu = menu;
+            FormClosed += Form2_FormClosed;
 
             game = new Game(fName, fMineNum, fGridSize);
             game.CreateGrid(this, game.gridSize, game.gridSize);
@@ -87,7 +94,7 @@ namespace FORMSDENEME2
                     {
                         if (!game.youWon)
                         {
-                            if (clickedCell.Tag == "X" && clickedCell.BackgroundImage != game.flag)
+                            if (Equals(clickedCell.Tag, "X") && clickedCell.BackgroundImage != game.flag)
                             {
                                 clickedCell.BackColor = Color.Red;
 
@@ -96,7 +103,7 @@ namespace FORMSDENEME2
                                 {
                                     for (int j = 0; j < game.gridSize; j++)
                                     {
-                                        if (game.Cells[i, j].Tag == "X")
+                                        if (Equals(game.Cells[i, j].Tag, "X"))
                                             game.Cells[i, j].BackgroundImage = game.mine;
                                         game.Cells[i, j].BackgroundImageLayout = ImageLayout.Zoom;
                                     }
@@ -173,9 +180,19 @@ namespace FORMSDENEME2
         //BACK BUTTON CLICK FUNCTION
         private void buttonBack_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            MainMenu mainmenu = new MainMenu();
-            mainmenu.Show();
+            goingBack = true;
+            timerCounter.Stop();
+            mainMenu.Show();
+            this.Close();
+        }
+
+        //FORM CLOSED FUNCTION (closing the game window with X exits the app)
+        private void Form2_FormClosed(object? sender, FormClosedEventArgs e)
+        {
+            if (!goingBack)
+            {
+                Application.Exit();
+            }
         }
 
         //RESTART BUTTON CLICK FUNCTION

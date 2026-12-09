@@ -19,8 +19,8 @@ namespace FORMSDENEME2
         public int timeCount;
         public int moveCount;
         public int score;
-        public Image flag = Image.FromFile("C:\\Users\\Asus\\Desktop\\MINESWEEPERGAME\\FORMSDENEME2\\Resources\\flag.png");
-        public Image mine = Image.FromFile("C:\\Users\\Asus\\Desktop\\MINESWEEPERGAME\\FORMSDENEME2\\Resources\\mine.png");
+        public Image flag = Properties.Resources.flag;
+        public Image mine = Properties.Resources.mine;
         private Random rnd = new Random();
 
         //CONSTRUCTOR
@@ -198,7 +198,7 @@ namespace FORMSDENEME2
                 {
                     for (int j = 0; j < gridSize; j++)
                     {
-                        if (Cells[i, j].Tag == "X" && Cells[i, j].BackgroundImage == flag)
+                        if (Equals(Cells[i, j].Tag, "X") && Cells[i, j].BackgroundImage == flag)
                         {
                             trueFlag++;
                         }

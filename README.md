@@ -44,19 +44,24 @@ You can see your score with your name in the scoreboard too!
 
 **Prerequisites**
 
-Before you can run the game, make sure you have the following installed:
-
-Visual Studio (or your preferred C# IDE).
-
-Windows Forms should be already downloaded in your IDE.
+- Windows
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (or Visual Studio 2022 with the ".NET desktop development" workload)
 
 **Steps to Set Up**
 
 Clone the repository:
-git clone https://github.com/EmirDuha/MINESWEEPERGAME.git
 
-Open the project:
-navigate the FORMSDENEME2 folder to find the FORMSDENEME2.exe
+```
+git clone https://github.com/EmirDuha/Minesweeper.git
+```
+
+Open `MINESWEEPER GAME.sln` in Visual Studio and press **F5**,
+
+or run it from the command line:
+
+```
+cd Minesweeper
+dotnet run --project FORMSDENEME2
+```
 
 Run the game!
-
